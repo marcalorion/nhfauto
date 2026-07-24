@@ -1,0 +1,170 @@
+:root {
+    --azul: #0d2a4a;
+    --azul-claro: #1b4b7f;
+    --destaque: #e8a12a;
+    --texto: #1a1f26;
+    --muted: #6b7580;
+    --bg: #f4f6f8;
+    --card: #ffffff;
+    --borda: #e3e7ec;
+    --verde-wpp: #25d366;
+    --radius: 12px;
+    --sombra: 0 4px 18px rgba(13, 42, 74, .08);
+    --max: 1180px;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--texto); background: var(--bg); line-height: 1.5; }
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+h1, h2, h3, h4 { margin: 0 0 .4em; line-height: 1.2; }
+
+.container { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+
+/* ── Botões ─────────────────────────────────────────── */
+.btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 11px 20px; border-radius: 10px; border: 1px solid var(--borda);
+    background: #fff; color: var(--texto); font-weight: 600; font-size: .95rem;
+    cursor: pointer; transition: .15s; white-space: nowrap;
+}
+.btn:hover { transform: translateY(-1px); box-shadow: var(--sombra); }
+.btn-primary { background: var(--destaque); border-color: var(--destaque); color: #1a1200; }
+.btn-wpp { background: var(--verde-wpp); border-color: var(--verde-wpp); color: #fff; }
+.btn-block { display: flex; width: 100%; margin-top: 10px; }
+
+/* ── Header ─────────────────────────────────────────── */
+.site-header {
+    background: var(--azul); color: #fff; position: sticky; top: 0; z-index: 50;
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+}
+.header-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-logo { height: 42px; width: auto; border-radius: 8px; }
+.brand-mark {
+    background: var(--destaque); color: var(--azul); font-weight: 800; letter-spacing: .5px;
+    padding: 6px 10px; border-radius: 8px; font-size: 1.1rem;
+}
+.brand-name { font-weight: 700; font-size: 1.15rem; }
+.header-nav { display: flex; align-items: center; gap: 22px; font-weight: 500; }
+.header-nav a:not(.btn):hover { color: var(--destaque); }
+
+/* ── Hero ───────────────────────────────────────────── */
+.hero {
+    background: linear-gradient(135deg, var(--azul), var(--azul-claro));
+    color: #fff; padding: 56px 0 40px; text-align: center;
+}
+.hero h1 { font-size: 2.2rem; }
+.hero-sub { color: #cdd9e6; margin: 0 0 26px; font-size: 1.05rem; }
+.search-bar { display: flex; gap: 10px; max-width: 560px; margin: 0 auto; }
+.search-bar input {
+    flex: 1; padding: 13px 16px; border-radius: 10px; border: none; font-size: 1rem;
+}
+
+/* ── Catálogo / filtros ─────────────────────────────── */
+.catalogo { padding: 32px 20px 60px; }
+.filtros {
+    display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 24px;
+}
+.filtros select {
+    padding: 10px 14px; border-radius: 10px; border: 1px solid var(--borda);
+    background: #fff; font-size: .95rem; cursor: pointer;
+}
+.resultado-contagem { margin-left: auto; color: var(--muted); font-size: .9rem; }
+
+.grid-carros {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 22px;
+}
+.card-carro {
+    background: var(--card); border: 1px solid var(--borda); border-radius: var(--radius);
+    overflow: hidden; transition: .18s; display: flex; flex-direction: column;
+}
+.card-carro:hover { transform: translateY(-4px); box-shadow: var(--sombra); border-color: #cfd8e2; }
+.card-foto { position: relative; aspect-ratio: 4 / 3; background: #e9edf1; }
+.card-foto img { width: 100%; height: 100%; object-fit: cover; }
+.sem-foto {
+    width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;
+    color: var(--muted); font-size: .9rem; background: #e9edf1;
+}
+.sem-foto.grande { aspect-ratio: 16/10; border-radius: var(--radius); }
+.card-info { padding: 14px 16px 18px; }
+.card-info h3 { font-size: 1.05rem; }
+.card-specs { color: var(--muted); font-size: .85rem; margin: 0 0 10px; }
+.card-preco { color: var(--azul); font-weight: 800; font-size: 1.25rem; margin: 0; }
+.is-vendido { opacity: .72; }
+
+.tag {
+    position: absolute; top: 10px; left: 10px; padding: 4px 10px; border-radius: 20px;
+    font-size: .72rem; font-weight: 700; color: #fff; text-transform: uppercase; letter-spacing: .4px;
+}
+.tag-destaque { background: var(--destaque); color: #1a1200; }
+.tag-vendido { background: #c0392b; }
+.tag.grande { top: 16px; left: 16px; font-size: .85rem; padding: 6px 14px; }
+
+.vazio { grid-column: 1/-1; text-align: center; padding: 50px 0; color: var(--muted); }
+.vazio .btn { margin-top: 14px; }
+
+.paginacao { display: flex; align-items: center; justify-content: center; gap: 20px; margin-top: 36px; color: var(--muted); }
+.paginacao a { font-weight: 600; color: var(--azul); }
+
+/* ── Detalhe ────────────────────────────────────────── */
+.detalhe { padding: 26px 20px 60px; }
+.voltar { color: var(--muted); font-weight: 600; display: inline-block; margin-bottom: 18px; }
+.detalhe-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 34px; align-items: start; }
+.galeria-principal { position: relative; border-radius: var(--radius); overflow: hidden; background: #e9edf1; box-shadow: var(--sombra); }
+.galeria-principal img { width: 100%; aspect-ratio: 16/10; object-fit: cover; }
+.galeria-thumbs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 10px; }
+.thumb { padding: 0; border: 2px solid transparent; border-radius: 8px; overflow: hidden; cursor: pointer; background: none; aspect-ratio: 4/3; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; }
+.thumb:hover { border-color: var(--destaque); }
+
+.detalhe-info {
+    background: var(--card); border: 1px solid var(--borda); border-radius: var(--radius);
+    padding: 24px; position: sticky; top: 88px;
+}
+.detalhe-info h1 { font-size: 1.5rem; }
+.detalhe-preco { color: var(--azul); font-size: 2rem; font-weight: 800; margin: 4px 0 18px; }
+.ficha { list-style: none; padding: 0; margin: 0 0 8px; }
+.ficha li { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid var(--borda); font-size: .95rem; }
+.ficha li span { color: var(--muted); }
+
+.bloco { margin-top: 40px; }
+.bloco h2 { font-size: 1.3rem; border-left: 4px solid var(--destaque); padding-left: 12px; }
+.descricao-texto { color: #333; }
+.opcionais { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
+.opcionais li { background: #fff; border: 1px solid var(--borda); border-radius: 8px; padding: 9px 14px; font-size: .9rem; }
+.opcionais li::before { content: "✓ "; color: var(--verde-wpp); font-weight: 700; }
+
+/* ── Footer ─────────────────────────────────────────── */
+.site-footer { background: var(--azul); color: #cdd9e6; margin-top: 40px; }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 30px; padding: 44px 20px 30px; }
+.footer-brand { color: #fff; font-size: 1.2rem; display: block; margin-bottom: 10px; }
+.footer-grid h4 { color: #fff; }
+.footer-grid p { margin: 5px 0; font-size: .92rem; }
+.footer-grid a:hover { color: var(--destaque); }
+.footer-grid .muted { color: #8aa0b8; }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,.12); padding: 18px 20px; font-size: .85rem; color: #8aa0b8; }
+
+/* ── WhatsApp flutuante ─────────────────────────────── */
+.wpp-float {
+    position: fixed; bottom: 22px; right: 22px; width: 56px; height: 56px; border-radius: 50%;
+    background: var(--verde-wpp); color: #fff; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 6px 20px rgba(37,211,102,.5); z-index: 60; transition: .15s;
+}
+.wpp-float:hover { transform: scale(1.08); }
+
+/* ── Responsivo ─────────────────────────────────────── */
+@media (max-width: 860px) {
+    .detalhe-grid { grid-template-columns: 1fr; }
+    .detalhe-info { position: static; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+    .hero h1 { font-size: 1.6rem; }
+    .brand-name { display: none; }
+    .header-nav { gap: 14px; font-size: .9rem; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .resultado-contagem { width: 100%; margin-left: 0; }
+    .galeria-thumbs { grid-template-columns: repeat(4, 1fr); }
+}

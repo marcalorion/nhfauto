@@ -1,0 +1,70 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{{ site.nome }}{% endblock %}</title>
+    <meta name="description" content="{% block description %}{{ site.slogan }} — {{ site.nome }}. Confira nosso estoque de veículos.{% endblock %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-inner">
+        <a href="{% url 'veiculos:home' %}" class="brand">
+            {% if site.logo %}
+                <img src="{{ site.logo.url }}" alt="{{ site.nome }}" class="brand-logo">
+            {% else %}
+                <span class="brand-mark">NHF</span>
+            {% endif %}
+            <span class="brand-name">{{ site.nome }}</span>
+        </a>
+        <nav class="header-nav">
+            <a href="{% url 'veiculos:home' %}">Estoque</a>
+            {% if site.telefone %}<a href="tel:{{ site.telefone }}">{{ site.telefone }}</a>{% endif %}
+            {% if site.whatsapp %}
+                <a class="btn btn-wpp" href="{{ site.whatsapp_link }}" target="_blank" rel="noopener">
+                    WhatsApp
+                </a>
+            {% endif %}
+        </nav>
+    </div>
+</header>
+
+<main>
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-grid">
+        <div>
+            <strong class="footer-brand">{{ site.nome }}</strong>
+            {% if site.sobre %}<p>{{ site.sobre|truncatewords:40 }}</p>{% endif %}
+        </div>
+        <div>
+            <h4>Contato</h4>
+            {% if site.telefone %}<p>{{ site.telefone }}</p>{% endif %}
+            {% if site.email %}<p>{{ site.email }}</p>{% endif %}
+            {% if site.endereco %}<p>{{ site.endereco }}</p>{% endif %}
+            {% if site.horario %}<p class="muted">{{ site.horario }}</p>{% endif %}
+        </div>
+        <div>
+            <h4>Redes</h4>
+            {% if site.whatsapp %}<p><a href="{{ site.whatsapp_link }}" target="_blank" rel="noopener">WhatsApp</a></p>{% endif %}
+            {% if site.instagram %}<p><a href="{{ site.instagram }}" target="_blank" rel="noopener">Instagram</a></p>{% endif %}
+            {% if site.facebook %}<p><a href="{{ site.facebook }}" target="_blank" rel="noopener">Facebook</a></p>{% endif %}
+        </div>
+    </div>
+    <div class="container footer-bottom">
+        <span>© {% now "Y" %} {{ site.nome }}. Todos os direitos reservados.</span>
+    </div>
+</footer>
+
+{% if site.whatsapp %}
+<a class="wpp-float" href="{{ site.whatsapp_link }}" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" width="28" height="28"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.3-1.4c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
+</a>
+{% endif %}
+</body>
+</html>

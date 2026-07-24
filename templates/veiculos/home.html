@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% load formato %}
+
+{% block content %}
+<section class="hero">
+    <div class="container">
+        <h1>{{ site.slogan|default:"Seu próximo carro está aqui" }}</h1>
+        <p class="hero-sub">Confira nosso estoque de veículos selecionados.</p>
+        <form class="search-bar" method="get" action="{% url 'veiculos:home' %}">
+            <input type="text" name="q" value="{{ filtros.q }}" placeholder="Buscar por marca ou modelo...">
+            <button type="submit" class="btn btn-primary">Buscar</button>
+        </form>
+    </div>
+</section>
+
+<section class="container catalogo">
+    <form class="filtros" method="get">
+        {% if filtros.q %}<input type="hidden" name="q" value="{{ filtros.q }}">{% endif %}
+        <select name="marca" onchange="this.form.submit()">
+            <option value="">Todas as marcas</option>
+            {% for m in marcas %}
+                <option value="{{ m }}" {% if m == filtros.marca %}selected{% endif %}>{{ m }}</option>
+            {% endfor %}
+        </select>
+        <select name="cambio" onchange="this.form.submit()">
+            <option value="">Câmbio</option>
+            {% for valor, rotulo in cambios %}
+                <option value="{{ valor }}" {% if valor == filtros.cambio %}selected{% endif %}>{{ rotulo }}</option>
+            {% endfor %}
+        </select>
+        <select name="ordenar" onchange="this.form.submit()">
+            <option value="">Ordenar por</option>
+            <option value="menor_preco" {% if filtros.ordenar == 'menor_preco' %}selected{% endif %}>Menor preço</option>
+            <option value="maior_preco" {% if filtros.ordenar == 'maior_preco' %}selected{% endif %}>Maior preço</option>
+            <option value="menor_km" {% if filtros.ordenar == 'menor_km' %}selected{% endif %}>Menor km</option>
+            <option value="mais_novo" {% if filtros.ordenar == 'mais_novo' %}selected{% endif %}>Mais novo</option>
+        </select>
+        <span class="resultado-contagem">{{ total }} veículo{{ total|pluralize }}</span>
+    </form>
+
+    <div class="grid-carros">
+        {% for carro in page %}
+        <a href="{{ carro.get_absolute_url }}" class="card-carro {% if carro.vendido %}is-vendido{% endif %}">
+            <div class="card-foto">
+                {% if carro.foto_capa %}
+                    <img src="{{ carro.foto_capa.url }}" alt="{{ carro.titulo }}" loading="lazy">
+                {% else %}
+                    <div class="sem-foto">Sem foto</div>
+                {% endif %}
+                {% if carro.destaque and not carro.vendido %}<span class="tag tag-destaque">Destaque</span>{% endif %}
+                {% if carro.vendido %}<span class="tag tag-vendido">Vendido</span>{% endif %}
+            </div>
+            <div class="card-info">
+                <h3>{{ carro.titulo }}</h3>
+                <p class="card-specs">{{ carro.ano_fabricacao }}/{{ carro.ano_modelo }} · {{ carro.km|numero }} km · {{ carro.get_cambio_display }}</p>
+                <p class="card-preco">{{ carro.preco|moeda }}</p>
+            </div>
+        </a>
+        {% empty %}
+        <div class="vazio">
+            <p>Nenhum veículo encontrado.</p>
+            <a href="{% url 'veiculos:home' %}" class="btn">Ver todo o estoque</a>
+        </div>
+        {% endfor %}
+    </div>
+
+    {% if page.paginator.num_pages > 1 %}
+    <nav class="paginacao">
+        {% if page.has_previous %}
+            <a href="?{% if querystring %}{{ querystring }}&{% endif %}pagina={{ page.previous_page_number }}">‹ Anterior</a>
+        {% endif %}
+        <span>Página {{ page.number }} de {{ page.paginator.num_pages }}</span>
+        {% if page.has_next %}
+            <a href="?{% if querystring %}{{ querystring }}&{% endif %}pagina={{ page.next_page_number }}">Próxima ›</a>
+        {% endif %}
+    </nav>
+    {% endif %}
+</section>
+{% endblock %}

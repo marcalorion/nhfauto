@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+{% load formato %}
+
+{% block title %}{{ carro.titulo }} — {{ site.nome }}{% endblock %}
+{% block description %}{{ carro.titulo }} {{ carro.ano_modelo }}, {{ carro.km|numero }} km, {{ carro.preco|moeda }}. {{ carro.descricao|truncatewords:20 }}{% endblock %}
+
+{% block content %}
+<div class="container detalhe">
+    <a href="{% url 'veiculos:home' %}" class="voltar">‹ Voltar ao estoque</a>
+
+    <div class="detalhe-grid">
+        <div class="galeria">
+            {% with capa=carro.foto_capa %}
+            <div class="galeria-principal">
+                {% if capa %}
+                    <img id="fotoPrincipal" src="{{ capa.url }}" alt="{{ carro.titulo }}">
+                {% else %}
+                    <div class="sem-foto grande">Sem foto disponível</div>
+                {% endif %}
+                {% if carro.vendido %}<span class="tag tag-vendido grande">Vendido</span>{% endif %}
+            </div>
+            {% endwith %}
+            {% if carro.fotos.count > 1 %}
+            <div class="galeria-thumbs">
+                {% for foto in carro.fotos.all %}
+                <button type="button" class="thumb" onclick="document.getElementById('fotoPrincipal').src='{{ foto.imagem.url }}'">
+                    <img src="{{ foto.imagem.url }}" alt="{{ foto.legenda|default:carro.titulo }}" loading="lazy">
+                </button>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+
+        <aside class="detalhe-info">
+            <h1>{{ carro.titulo }}</h1>
+            <p class="detalhe-preco">{{ carro.preco|moeda }}</p>
+
+            <ul class="ficha">
+                <li><span>Ano</span><strong>{{ carro.ano_fabricacao }}/{{ carro.ano_modelo }}</strong></li>
+                <li><span>KM</span><strong>{{ carro.km|numero }}</strong></li>
+                <li><span>Câmbio</span><strong>{{ carro.get_cambio_display }}</strong></li>
+                <li><span>Combustível</span><strong>{{ carro.get_combustivel_display }}</strong></li>
+                {% if carro.cor %}<li><span>Cor</span><strong>{{ carro.cor }}</strong></li>{% endif %}
+                <li><span>Portas</span><strong>{{ carro.portas }}</strong></li>
+                {% if carro.final_placa %}<li><span>Final placa</span><strong>{{ carro.final_placa }}</strong></li>{% endif %}
+            </ul>
+
+            {% if site.whatsapp and not carro.vendido %}
+            <a class="btn btn-wpp btn-block"
+               href="{{ site.whatsapp_link }}?text=Olá! Tenho interesse no {{ carro.titulo }} ({{ carro.ano_modelo }}) anunciado por {{ carro.preco|moeda }}."
+               target="_blank" rel="noopener">
+                Tenho interesse (WhatsApp)
+            </a>
+            {% endif %}
+            {% if site.telefone %}<a class="btn btn-block" href="tel:{{ site.telefone }}">Ligar {{ site.telefone }}</a>{% endif %}
+        </aside>
+    </div>
+
+    {% if carro.descricao %}
+    <section class="bloco">
+        <h2>Descrição</h2>
+        <p class="descricao-texto">{{ carro.descricao|linebreaksbr }}</p>
+    </section>
+    {% endif %}
+
+    {% if carro.lista_opcionais %}
+    <section class="bloco">
+        <h2>Opcionais</h2>
+        <ul class="opcionais">
+            {% for item in carro.lista_opcionais %}<li>{{ item }}</li>{% endfor %}
+        </ul>
+    </section>
+    {% endif %}
+
+    {% if relacionados %}
+    <section class="bloco">
+        <h2>Você também pode gostar</h2>
+        <div class="grid-carros">
+            {% for c in relacionados %}
+            <a href="{{ c.get_absolute_url }}" class="card-carro">
+                <div class="card-foto">
+                    {% if c.foto_capa %}<img src="{{ c.foto_capa.url }}" alt="{{ c.titulo }}" loading="lazy">
+                    {% else %}<div class="sem-foto">Sem foto</div>{% endif %}
+                </div>
+                <div class="card-info">
+                    <h3>{{ c.titulo }}</h3>
+                    <p class="card-specs">{{ c.ano_modelo }} · {{ c.km|numero }} km</p>
+                    <p class="card-preco">{{ c.preco|moeda }}</p>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+</div>
+{% endblock %}
