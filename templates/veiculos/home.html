@@ -3,77 +3,143 @@
 
 {% block content %}
 <section class="hero">
-    <div class="container">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="container hero-inner">
+        <span class="hero-eyebrow">{{ site.nome }} · Seminovos com procedência</span>
         <h1>{{ site.slogan|default:"Seu próximo carro está aqui" }}</h1>
-        <p class="hero-sub">Confira nosso estoque de veículos selecionados.</p>
-        <form class="search-bar" method="get" action="{% url 'veiculos:home' %}">
-            <input type="text" name="q" value="{{ filtros.q }}" placeholder="Buscar por marca ou modelo...">
-            <button type="submit" class="btn btn-primary">Buscar</button>
+        <p class="hero-sub">Veículos selecionados, revisados e prontos para rodar. Encontre o seu em segundos.</p>
+
+        <form class="hero-search" method="get" action="{% url 'veiculos:home' %}" role="search">
+            <div class="hs-field hs-grow">
+                <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+                <input type="text" name="q" value="{{ filtros.q }}" placeholder="Buscar por marca ou modelo…" aria-label="Buscar veículo">
+            </div>
+            <div class="hs-field">
+                <select name="marca" aria-label="Marca">
+                    <option value="">Todas as marcas</option>
+                    {% for m in marcas %}<option value="{{ m }}" {% if m == filtros.marca %}selected{% endif %}>{{ m }}</option>{% endfor %}
+                </select>
+            </div>
+            <button type="submit" class="btn btn-accent">Buscar</button>
         </form>
     </div>
 </section>
 
-<section class="container catalogo">
-    <form class="filtros" method="get">
-        {% if filtros.q %}<input type="hidden" name="q" value="{{ filtros.q }}">{% endif %}
-        <select name="marca" onchange="this.form.submit()">
-            <option value="">Todas as marcas</option>
-            {% for m in marcas %}
-                <option value="{{ m }}" {% if m == filtros.marca %}selected{% endif %}>{{ m }}</option>
-            {% endfor %}
-        </select>
-        <select name="cambio" onchange="this.form.submit()">
-            <option value="">Câmbio</option>
-            {% for valor, rotulo in cambios %}
-                <option value="{{ valor }}" {% if valor == filtros.cambio %}selected{% endif %}>{{ rotulo }}</option>
-            {% endfor %}
-        </select>
-        <select name="ordenar" onchange="this.form.submit()">
-            <option value="">Ordenar por</option>
-            <option value="menor_preco" {% if filtros.ordenar == 'menor_preco' %}selected{% endif %}>Menor preço</option>
-            <option value="maior_preco" {% if filtros.ordenar == 'maior_preco' %}selected{% endif %}>Maior preço</option>
-            <option value="menor_km" {% if filtros.ordenar == 'menor_km' %}selected{% endif %}>Menor km</option>
-            <option value="mais_novo" {% if filtros.ordenar == 'mais_novo' %}selected{% endif %}>Mais novo</option>
-        </select>
-        <span class="resultado-contagem">{{ total }} veículo{{ total|pluralize }}</span>
-    </form>
+<section class="trust-strip">
+    <div class="container trust-grid">
+        <div class="trust-item">
+            <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M12 3 4 6v6c0 4.4 3.2 7.9 8 9 4.8-1.1 8-4.6 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+            <div><strong>Procedência garantida</strong><span>Histórico e documentação em dia</span></div>
+        </div>
+        <div class="trust-item">
+            <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M14.7 6.3a5 5 0 0 0-7 7l-4 4 2 2 4-4a5 5 0 0 0 7-7l-2.5 2.5-2-2L14.7 6.3Z"/></svg>
+            <div><strong>Revisados e prontos</strong><span>Inspeção completa em cada veículo</span></div>
+        </div>
+        <div class="trust-item">
+            <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+            <div><strong>Financiamento facilitado</strong><span>As melhores taxas e parcelas</span></div>
+        </div>
+        <div class="trust-item">
+            <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M3 7h11l3 4h4v5h-3"/><path d="M3 7v9h2"/><circle cx="7.5" cy="16.5" r="2"/><circle cx="17" cy="16.5" r="2"/></svg>
+            <div><strong>Aceitamos seu usado</strong><span>Avaliação justa na troca</span></div>
+        </div>
+    </div>
+</section>
+
+<section class="container catalogo" id="estoque">
+    <div class="catalogo-head">
+        <div>
+            <h2 class="section-title">Nosso estoque</h2>
+            <p class="section-sub">{{ total }} veículo{{ total|pluralize }} disponíve{{ total|pluralize:"l,is" }}</p>
+        </div>
+        <form class="toolbar" method="get">
+            {% if filtros.q %}<input type="hidden" name="q" value="{{ filtros.q }}">{% endif %}
+            {% if filtros.marca %}<input type="hidden" name="marca" value="{{ filtros.marca }}">{% endif %}
+            <select name="cambio" onchange="this.form.submit()" aria-label="Filtrar por câmbio">
+                <option value="">Câmbio</option>
+                {% for valor, rotulo in cambios %}<option value="{{ valor }}" {% if valor == filtros.cambio %}selected{% endif %}>{{ rotulo }}</option>{% endfor %}
+            </select>
+            <select name="ordenar" onchange="this.form.submit()" aria-label="Ordenar">
+                <option value="">Ordenar por</option>
+                <option value="menor_preco" {% if filtros.ordenar == 'menor_preco' %}selected{% endif %}>Menor preço</option>
+                <option value="maior_preco" {% if filtros.ordenar == 'maior_preco' %}selected{% endif %}>Maior preço</option>
+                <option value="menor_km" {% if filtros.ordenar == 'menor_km' %}selected{% endif %}>Menor km</option>
+                <option value="mais_novo" {% if filtros.ordenar == 'mais_novo' %}selected{% endif %}>Mais novo</option>
+            </select>
+        </form>
+    </div>
+
+    {% if filtros.q or filtros.marca or filtros.cambio %}
+    <div class="filtros-ativos">
+        <span class="muted">Filtros:</span>
+        {% if filtros.q %}<span class="chip-filtro">"{{ filtros.q }}"</span>{% endif %}
+        {% if filtros.marca %}<span class="chip-filtro">{{ filtros.marca }}</span>{% endif %}
+        {% if filtros.cambio %}<span class="chip-filtro">{{ filtros.cambio|capfirst }}</span>{% endif %}
+        <a href="{% url 'veiculos:home' %}" class="limpar-filtros">Limpar</a>
+    </div>
+    {% endif %}
 
     <div class="grid-carros">
         {% for carro in page %}
-        <a href="{{ carro.get_absolute_url }}" class="card-carro {% if carro.vendido %}is-vendido{% endif %}">
+        <a href="{{ carro.get_absolute_url }}" class="card-carro {% if carro.vendido %}is-vendido{% endif %}" data-reveal style="--i:{{ forloop.counter0 }}">
             <div class="card-foto">
                 {% if carro.foto_capa %}
                     <img src="{{ carro.foto_capa.url }}" alt="{{ carro.titulo }}" loading="lazy">
                 {% else %}
-                    <div class="sem-foto">Sem foto</div>
+                    <div class="sem-foto"><svg viewBox="0 0 24 24" class="ic"><path d="M3 7h11l3 4h4v5h-3"/><path d="M3 7v9h2"/><circle cx="7.5" cy="16.5" r="2"/><circle cx="17" cy="16.5" r="2"/></svg></div>
                 {% endif %}
                 {% if carro.destaque and not carro.vendido %}<span class="tag tag-destaque">Destaque</span>{% endif %}
                 {% if carro.vendido %}<span class="tag tag-vendido">Vendido</span>{% endif %}
             </div>
             <div class="card-info">
-                <h3>{{ carro.titulo }}</h3>
-                <p class="card-specs">{{ carro.ano_fabricacao }}/{{ carro.ano_modelo }} · {{ carro.km|numero }} km · {{ carro.get_cambio_display }}</p>
-                <p class="card-preco">{{ carro.preco|moeda }}</p>
+                <h3 class="card-titulo">{{ carro.titulo }}</h3>
+                <div class="card-specs">
+                    <span class="spec"><svg viewBox="0 0 24 24" class="ic"><rect x="3" y="4.5" width="18" height="17" rx="2"/><path d="M16 2.5v4M8 2.5v4M3 9.5h18"/></svg>{{ carro.ano_modelo }}</span>
+                    <span class="spec"><svg viewBox="0 0 24 24" class="ic"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/><path d="M12 3a9 9 0 0 0-9 9h3M12 3v3M21 12h-3M12 12l4-2"/></svg>{{ carro.km|numero }} km</span>
+                    <span class="spec"><svg viewBox="0 0 24 24" class="ic"><path d="M6 4v16M6 8h6a3 3 0 0 1 3 3v6M18 4v9"/></svg>{{ carro.get_cambio_display }}</span>
+                </div>
+                <div class="card-foot">
+                    <span class="card-preco">{{ carro.preco|moeda }}</span>
+                    <span class="card-cta" aria-label="Ver detalhes">
+                        <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </span>
+                </div>
             </div>
         </a>
         {% empty %}
         <div class="vazio">
-            <p>Nenhum veículo encontrado.</p>
-            <a href="{% url 'veiculos:home' %}" class="btn">Ver todo o estoque</a>
+            <svg viewBox="0 0 24 24" class="ic"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+            <p>Nenhum veículo encontrado com esses filtros.</p>
+            <a href="{% url 'veiculos:home' %}" class="btn btn-outline">Ver todo o estoque</a>
         </div>
         {% endfor %}
     </div>
 
     {% if page.paginator.num_pages > 1 %}
-    <nav class="paginacao">
+    <nav class="paginacao" aria-label="Paginação">
         {% if page.has_previous %}
-            <a href="?{% if querystring %}{{ querystring }}&{% endif %}pagina={{ page.previous_page_number }}">‹ Anterior</a>
+            <a class="pag-btn" href="?{% if querystring %}{{ querystring }}&{% endif %}pagina={{ page.previous_page_number }}">‹ Anterior</a>
         {% endif %}
-        <span>Página {{ page.number }} de {{ page.paginator.num_pages }}</span>
+        <span class="pag-info">Página {{ page.number }} de {{ page.paginator.num_pages }}</span>
         {% if page.has_next %}
-            <a href="?{% if querystring %}{{ querystring }}&{% endif %}pagina={{ page.next_page_number }}">Próxima ›</a>
+            <a class="pag-btn" href="?{% if querystring %}{{ querystring }}&{% endif %}pagina={{ page.next_page_number }}">Próxima ›</a>
         {% endif %}
     </nav>
     {% endif %}
 </section>
+
+{% if site.whatsapp %}
+<section class="cta-banner">
+    <div class="container cta-inner">
+        <div>
+            <h2>Não encontrou o que procura?</h2>
+            <p>Fale com nossa equipe. Buscamos o veículo ideal para você.</p>
+        </div>
+        <a class="btn btn-wpp btn-lg" href="{{ site.whatsapp_link }}" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" class="ic" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.3-1.4c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
+            Falar no WhatsApp
+        </a>
+    </div>
+</section>
+{% endif %}
 {% endblock %}
