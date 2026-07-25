@@ -18,6 +18,15 @@
             <div class="galeria-principal">
                 {% if capa %}
                     <img id="fotoPrincipal" src="{{ capa.url }}" alt="{{ carro.titulo }}">
+                    {% if carro.fotos.count > 1 %}
+                    <button type="button" class="galeria-nav galeria-prev" id="galeriaPrev" aria-label="Foto anterior">
+                        <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+                    </button>
+                    <button type="button" class="galeria-nav galeria-next" id="galeriaNext" aria-label="Próxima foto">
+                        <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+                    </button>
+                    <span class="galeria-count" id="galeriaCount">1 / {{ carro.fotos.count }}</span>
+                    {% endif %}
                 {% else %}
                     <div class="sem-foto grande"><svg viewBox="0 0 24 24" class="ic"><path d="M3 7h11l3 4h4v5h-3"/><path d="M3 7v9h2"/><circle cx="7.5" cy="16.5" r="2"/><circle cx="17" cy="16.5" r="2"/></svg></div>
                 {% endif %}
@@ -142,15 +151,43 @@
 {% block scripts %}
 <script>
 (function () {
-    var thumbs = document.getElementById('galeriaThumbs');
     var principal = document.getElementById('fotoPrincipal');
-    if (thumbs && principal) {
-        thumbs.addEventListener('click', function (e) {
+    if (!principal) return;
+
+    var thumbsWrap = document.getElementById('galeriaThumbs');
+    var thumbs = thumbsWrap ? Array.prototype.slice.call(thumbsWrap.querySelectorAll('.thumb')) : [];
+    var sources = thumbs.length ? thumbs.map(function (t) { return t.dataset.src; })
+                                : [principal.getAttribute('src')];
+    var count = sources.length;
+    var counter = document.getElementById('galeriaCount');
+    var idx = 0;
+
+    function show(i) {
+        idx = (i % count + count) % count;   // circular
+        principal.src = sources[idx];
+        thumbs.forEach(function (t, n) { t.classList.toggle('is-active', n === idx); });
+        if (counter) counter.textContent = (idx + 1) + ' / ' + count;
+    }
+
+    if (thumbsWrap) {
+        thumbsWrap.addEventListener('click', function (e) {
             var btn = e.target.closest('.thumb');
-            if (!btn) return;
-            principal.src = btn.dataset.src;
-            thumbs.querySelectorAll('.thumb').forEach(function (t) { t.classList.remove('is-active'); });
-            btn.classList.add('is-active');
+            if (btn) show(thumbs.indexOf(btn));
+        });
+    }
+
+    var prev = document.getElementById('galeriaPrev');
+    var next = document.getElementById('galeriaNext');
+    if (prev) prev.addEventListener('click', function () { show(idx - 1); });
+    if (next) next.addEventListener('click', function () { show(idx + 1); });
+
+    // Navegação por teclado (ignora quando o foco está em um campo de formulário)
+    if (count > 1) {
+        document.addEventListener('keydown', function (e) {
+            var tag = (e.target.tagName || '').toLowerCase();
+            if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+            if (e.key === 'ArrowLeft') { show(idx - 1); }
+            else if (e.key === 'ArrowRight') { show(idx + 1); }
         });
     }
 })();
