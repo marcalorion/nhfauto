@@ -9,6 +9,7 @@ admin.site.index_title = 'Gerenciar estoque e site'
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('integracoes/', include('integracoes.urls')),
     path('', include('veiculos.urls')),
 ]
 

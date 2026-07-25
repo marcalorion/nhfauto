@@ -47,6 +47,11 @@ class Carro(models.Model):
     ativo = models.BooleanField('publicado no site', default=True)
 
     slug = models.SlugField(max_length=180, unique=True, blank=True)
+
+    # Vínculo com Mercado Livre (integração de importação)
+    ml_id = models.CharField('ID Mercado Livre', max_length=20, blank=True, db_index=True)
+    ml_permalink = models.URLField('link do anúncio no ML', blank=True)
+
     criado_em = models.DateTimeField(auto_now_add=True)
     atualizado_em = models.DateTimeField(auto_now=True)
 
@@ -92,6 +97,7 @@ class FotoCarro(models.Model):
     imagem = models.ImageField(upload_to='carros/')
     legenda = models.CharField(max_length=120, blank=True)
     ordem = models.PositiveSmallIntegerField(default=0, help_text='Menor número aparece primeiro')
+    ml_pic_id = models.CharField('ID da foto no ML', max_length=40, blank=True, db_index=True)
 
     class Meta:
         ordering = ['ordem', 'id']
