@@ -89,12 +89,12 @@ button { font-family: inherit; }
 .topbar-social {
     display: inline-flex; align-items: center; justify-content: center;
     width: 30px; height: 30px; border-radius: 8px; color: #fff;
-    background: rgba(255,255,255,.1); transition: transform .15s ease, background .15s ease, color .15s ease;
+    transition: transform .15s ease, filter .15s ease;
 }
 .topbar-social svg { width: 18px; height: 18px; }
-.topbar-social:hover { transform: translateY(-1px); }
-.topbar-social.ig:hover { background: linear-gradient(45deg, #F58529, #DD2A7B 55%, #8134AF); color: #fff; }
-.topbar-social.fb:hover { background: #1877F2; color: #fff; }
+.topbar-social.ig { background: linear-gradient(45deg, #F58529, #DD2A7B 55%, #8134AF); }
+.topbar-social.fb { background: #1877F2; }
+.topbar-social:hover { transform: translateY(-1px); filter: brightness(1.1); }
 @media (max-width: 720px) { .topbar { display: none; } }
 
 /* ── Header ────────────────────────────────────────────── */
@@ -316,13 +316,13 @@ button { font-family: inherit; }
 .social-btn {
     display: inline-flex; align-items: center; justify-content: center;
     width: 42px; height: 42px; border-radius: 11px; color: #fff;
-    background: rgba(255,255,255,.09); transition: transform .15s ease, background .15s ease;
+    transition: transform .15s ease, filter .15s ease;
 }
 .social-btn svg { width: 22px; height: 22px; }
-.social-btn:hover { transform: translateY(-2px); }
-.social-btn.wpp:hover { background: var(--wpp); }
-.social-btn.ig:hover { background: linear-gradient(45deg, #F58529, #DD2A7B 55%, #8134AF); }
-.social-btn.fb:hover { background: #1877F2; }
+.social-btn.wpp { background: var(--wpp); }
+.social-btn.ig { background: linear-gradient(45deg, #F58529, #DD2A7B 55%, #8134AF); }
+.social-btn.fb { background: #1877F2; }
+.social-btn:hover { transform: translateY(-2px); filter: brightness(1.1); }
 .footer-col h4 { color: #fff; font-family: var(--font-body); font-size: .95rem; font-weight: 700; margin-bottom: 14px; }
 .footer-col a, .footer-col p { display: block; font-size: .92rem; margin: 8px 0; color: #9aa3b1; }
 .footer-col a:hover { color: #fff; }
