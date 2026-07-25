@@ -78,6 +78,8 @@ DATABASES = {
     'default': dj_database_url.config(
         default=f'sqlite:///{BASE_DIR / "db.sqlite3"}',
         conn_max_age=600,
+        conn_health_checks=True,   # Neon é serverless e derruba conexões ociosas;
+                                   # valida/reconecta antes de usar (evita 500 intermitente)
         ssl_require=not DEBUG,
     )
 }
