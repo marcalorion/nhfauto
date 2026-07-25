@@ -71,7 +71,7 @@
     <div class="container footer-grid">
         <div class="footer-col footer-brand-col">
             <a href="{% url 'veiculos:home' %}" class="footer-logo">
-                {% if site.logo %}<img src="{{ site.logo.url }}" alt="{{ site.nome }}">{% else %}<span class="brand-mark">NHF</span>{% endif %}
+                <span class="brand-mark">NHF</span>
                 <strong>{{ site.nome }}</strong>
             </a>
             {% if site.sobre %}<p>{{ site.sobre|truncatewords:38 }}</p>{% endif %}
