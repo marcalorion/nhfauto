@@ -75,6 +75,9 @@ button { font-family: inherit; }
 .btn-wpp:hover { background: var(--wpp-dark); }
 .btn-outline { background: var(--surface); border-color: var(--line-strong); color: var(--text); }
 .btn-outline:hover { border-color: var(--ink); }
+.btn-ghost { background: transparent; color: var(--muted); font-weight: 600; }
+.btn-ghost:hover { background: var(--surface-2); color: var(--text); box-shadow: none; transform: none; }
+.btn-ghost .ic { color: var(--accent); }
 .btn-block { display: flex; width: 100%; }
 .btn-lg { padding: 15px 26px; font-size: 1rem; border-radius: 12px; }
 

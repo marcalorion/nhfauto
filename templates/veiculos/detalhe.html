@@ -97,6 +97,13 @@
                     Ligar {{ site.telefone }}
                 </a>
                 {% endif %}
+                <button type="button" class="btn btn-ghost btn-block" id="btnCompartilhar"
+                        data-share-url="{{ request.scheme }}://{{ request.get_host }}{{ carro.get_absolute_url }}"
+                        data-share-title="{{ carro.titulo }} {{ carro.ano_modelo }} — {{ carro.preco|moeda }}"
+                        data-share-text="Olha esse {{ carro.titulo }} {{ carro.ano_modelo }} na {{ site.nome }} — {{ carro.preco|moeda }}.">
+                    <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+                    <span id="compartilharLabel">Compartilhar</span>
+                </button>
             </div>
 
             <ul class="detalhe-garantias">
@@ -195,6 +202,39 @@
             else if (e.key === 'ArrowRight') { show(idx + 1); }
         });
     }
+})();
+
+// ── Botão de compartilhar ──
+(function () {
+    var btn = document.getElementById('btnCompartilhar');
+    if (!btn) return;
+    var label = document.getElementById('compartilharLabel');
+
+    btn.addEventListener('click', async function () {
+        var url = btn.dataset.shareUrl;
+        var title = btn.dataset.shareTitle;
+        var text = btn.dataset.shareText;
+
+        // Celular / navegadores compatíveis: abre a bandeja nativa (WhatsApp, IG, etc.)
+        if (navigator.share) {
+            try { await navigator.share({ title: title, text: text, url: url }); return; }
+            catch (e) { if (e && e.name === 'AbortError') return; }  // usuário cancelou
+        }
+
+        // Desktop sem bandeja nativa: tenta copiar o link e avisa
+        var msg = text + ' ' + url;
+        try {
+            await navigator.clipboard.writeText(url);
+            if (label) {
+                var original = label.textContent;
+                label.textContent = 'Link copiado!';
+                setTimeout(function () { label.textContent = original; }, 2000);
+            }
+        } catch (e) {
+            // Último recurso: abre o WhatsApp Web já com a mensagem
+            window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+        }
+    });
 })();
 </script>
 {% endblock %}
