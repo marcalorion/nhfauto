@@ -22,7 +22,7 @@
             {% with capa=carro.foto_capa %}
             <div class="galeria-principal">
                 {% if capa %}
-                    <img id="fotoPrincipal" src="{{ capa.url|cl:'c_limit,w_1400,f_auto,q_auto' }}" alt="{{ carro.titulo }}">
+                    <img id="fotoPrincipal" src="{{ capa.url }}" alt="{{ carro.titulo }}">
                     {% if carro.fotos.count > 1 %}
                     <button type="button" class="galeria-nav galeria-prev" id="galeriaPrev" aria-label="Foto anterior">
                         <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
@@ -42,8 +42,8 @@
             {% if carro.fotos.count > 1 %}
             <div class="galeria-thumbs" id="galeriaThumbs">
                 {% for foto in carro.fotos.all %}
-                <button type="button" class="thumb {% if forloop.first %}is-active{% endif %}" data-src="{{ foto.imagem.url|cl:'c_limit,w_1400,f_auto,q_auto' }}" aria-label="Ver foto {{ forloop.counter }}">
-                    <img src="{{ foto.imagem.url|cl:'c_fill,w_220,h_165,f_auto,q_auto' }}" alt="{{ foto.legenda|default:carro.titulo }}" loading="lazy" width="220" height="165">
+                <button type="button" class="thumb {% if forloop.first %}is-active{% endif %}" data-src="{{ foto.imagem.url }}" aria-label="Ver foto {{ forloop.counter }}">
+                    <img src="{{ foto.imagem.url }}" alt="{{ foto.legenda|default:carro.titulo }}" loading="lazy">
                 </button>
                 {% endfor %}
             </div>
@@ -138,7 +138,7 @@
             {% for c in relacionados %}
             <a href="{{ c.get_absolute_url }}" class="card-carro">
                 <div class="card-foto">
-                    {% if c.foto_capa %}<img src="{{ c.foto_capa.url|cl:'c_fill,g_auto,w_640,h_480,f_auto,q_auto' }}" alt="{{ c.titulo }}" loading="lazy" width="640" height="480">
+                    {% if c.foto_capa %}<img src="{{ c.foto_capa.url }}" alt="{{ c.titulo }}" loading="lazy">
                     {% else %}<div class="sem-foto"><svg viewBox="0 0 24 24" class="ic"><path d="M3 7h11l3 4h4v5h-3"/><path d="M3 7v9h2"/><circle cx="7.5" cy="16.5" r="2"/><circle cx="17" cy="16.5" r="2"/></svg></div>{% endif %}
                 </div>
                 <div class="card-info">
