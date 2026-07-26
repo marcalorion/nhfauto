@@ -84,7 +84,7 @@
         <a href="{{ carro.get_absolute_url }}" class="card-carro {% if carro.vendido %}is-vendido{% endif %}" data-reveal style="--i:{{ forloop.counter0 }}">
             <div class="card-foto">
                 {% if carro.foto_capa %}
-                    <img src="{{ carro.foto_capa.url }}" alt="{{ carro.titulo }}" loading="lazy">
+                    <img src="{{ carro.foto_capa.url|cl:'c_fill,g_auto,w_640,h_480,f_auto,q_auto' }}" alt="{{ carro.titulo }}" loading="lazy" width="640" height="480">
                 {% else %}
                     <div class="sem-foto"><svg viewBox="0 0 24 24" class="ic"><path d="M3 7h11l3 4h4v5h-3"/><path d="M3 7v9h2"/><circle cx="7.5" cy="16.5" r="2"/><circle cx="17" cy="16.5" r="2"/></svg></div>
                 {% endif %}

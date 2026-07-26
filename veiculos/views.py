@@ -1,7 +1,41 @@
+import json
 from django.shortcuts import get_object_or_404, render
 from django.core.paginator import Paginator
 from django.db.models import Q
 from .models import Carro
+
+
+def _carro_ld(request, carro):
+    """Dados estruturados schema.org (Car + Offer) para o Google."""
+    fotos = [request.build_absolute_uri(f.imagem.url) for f in carro.fotos.all()[:6]]
+    data = {
+        '@context': 'https://schema.org',
+        '@type': 'Car',
+        'name': carro.titulo,
+        'brand': {'@type': 'Brand', 'name': carro.marca},
+        'model': carro.modelo,
+        'vehicleModelDate': str(carro.ano_modelo),
+        'productionDate': str(carro.ano_fabricacao),
+        'mileageFromOdometer': {'@type': 'QuantitativeValue', 'value': carro.km, 'unitCode': 'KMT'},
+        'fuelType': carro.get_combustivel_display(),
+        'vehicleTransmission': carro.get_cambio_display(),
+        'url': request.build_absolute_uri(carro.get_absolute_url()),
+        'offers': {
+            '@type': 'Offer',
+            'price': str(carro.preco),
+            'priceCurrency': 'BRL',
+            'availability': ('https://schema.org/SoldOut' if carro.vendido
+                             else 'https://schema.org/InStock'),
+            'url': request.build_absolute_uri(carro.get_absolute_url()),
+        },
+    }
+    if fotos:
+        data['image'] = fotos
+    if carro.cor:
+        data['color'] = carro.cor
+    if carro.descricao:
+        data['description'] = carro.descricao[:500]
+    return json.dumps(data, ensure_ascii=False)
 
 
 def home(request):
@@ -68,4 +102,5 @@ def detalhe(request, slug):
     return render(request, 'veiculos/detalhe.html', {
         'carro': carro,
         'relacionados': relacionados,
+        'carro_ld': _carro_ld(request, carro),
     })

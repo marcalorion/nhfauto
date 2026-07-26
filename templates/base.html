@@ -7,10 +7,31 @@
     <meta name="theme-color" content="#0d0f13">
     <title>{% block title %}{{ site.nome }}{% endblock %}</title>
     <meta name="description" content="{% block description %}{{ site.slogan }} — {{ site.nome }}. Confira nosso estoque de veículos.{% endblock %}">
+    <link rel="canonical" href="{% block canonical %}{{ request.scheme }}://{{ request.get_host }}{{ request.path }}{% endblock %}">
+
+    {# ── Ícones ── #}
+    <link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="{% static 'img/favicon-32.png' %}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{% static 'img/favicon-16.png' %}">
+    <link rel="apple-touch-icon" href="{% static 'img/apple-touch-icon.png' %}">
+
+    {# ── Open Graph / prévia ao compartilhar (WhatsApp, Instagram, Facebook…) ── #}
+    <meta property="og:site_name" content="{{ site.nome }}">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:type" content="{% block og_type %}website{% endblock %}">
+    <meta property="og:title" content="{% block og_title %}{{ site.nome }} — {{ site.slogan|default:'Seminovos com procedência' }}{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}Confira nosso estoque de seminovos revisados e com procedência na {{ site.nome }}.{% endblock %}">
+    <meta property="og:url" content="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
+    <meta property="og:image" content="{% block og_image %}{{ request.scheme }}://{{ request.get_host }}{% static 'img/og-default.png' %}{% endblock %}">
+    <meta name="twitter:card" content="summary_large_image">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <script type="application/ld+json">{{ site_ld|safe }}</script>
+    {% block structured_data %}{% endblock %}
 </head>
 <body>
 <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>

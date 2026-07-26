@@ -22,3 +22,13 @@ def numero(valor):
     except (TypeError, ValueError):
         return valor
     return f'{v:,}'.replace(',', '.')
+
+
+@register.filter
+def cl(url, opts):
+    """Insere transformações do Cloudinary na URL (ex.: 'f_auto,q_auto,w_640').
+    f_auto = melhor formato (WebP/AVIF), q_auto = qualidade automática.
+    Se não for URL do Cloudinary (ex.: mídia local em dev), devolve sem alterar."""
+    if url and 'res.cloudinary.com' in url and '/upload/' in url:
+        return url.replace('/upload/', f'/upload/{opts}/', 1)
+    return url

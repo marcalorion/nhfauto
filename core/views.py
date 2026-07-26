@@ -1,3 +1,28 @@
-from django.shortcuts import render
+from django.db import connection
+from django.http import HttpResponse
 
-# Create your views here.
+
+def robots_txt(request):
+    """robots.txt com a localização do sitemap."""
+    linhas = [
+        'User-agent: *',
+        'Allow: /',
+        'Disallow: /admin/',
+        'Disallow: /integracoes/',
+        'Disallow: /healthz/',
+        f'Sitemap: {request.scheme}://{request.get_host()}/sitemap.xml',
+    ]
+    return HttpResponse('\n'.join(linhas) + '\n', content_type='text/plain')
+
+
+def healthz(request):
+    """Health-check leve. Faz um toque mínimo no banco (acorda o Neon) e
+    responde rápido. Serve para keep-alive e monitoramento de uptime."""
+    try:
+        connection.ensure_connection()
+        with connection.cursor() as cursor:
+            cursor.execute('SELECT 1')
+            cursor.fetchone()
+        return HttpResponse('ok', content_type='text/plain')
+    except Exception:
+        return HttpResponse('db-error', content_type='text/plain', status=503)
