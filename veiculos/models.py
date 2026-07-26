@@ -59,6 +59,14 @@ class Carro(models.Model):
         ordering = ['-destaque', '-criado_em']
         verbose_name = 'carro'
         verbose_name_plural = 'carros'
+        constraints = [
+            # Impede dois carros com o mesmo anúncio do ML (carros manuais têm ml_id='')
+            models.UniqueConstraint(
+                fields=['ml_id'],
+                condition=~models.Q(ml_id=''),
+                name='carro_ml_id_unico_quando_preenchido',
+            )
+        ]
 
     def __str__(self):
         return f'{self.marca} {self.modelo} {self.ano_modelo}'
