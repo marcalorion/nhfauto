@@ -360,9 +360,11 @@ button { font-family: inherit; }
     .nav-link { display: none; }
     .nav-phone { padding: 9px 8px; }
     .nav-phone span { display: none; }
-    .btn-wpp { padding: 10px; border-radius: 50%; width: 42px; height: 42px; }
-    .btn-wpp span { display: none; }
-    .btn-wpp .ic { width: 20px; height: 20px; }
+    /* Apenas o WhatsApp DO HEADER vira ícone circular no mobile.
+       (não afeta o "Tenho interesse" da página do carro) */
+    .header-nav .btn-wpp { padding: 0; border-radius: 50%; width: 44px; height: 44px; }
+    .header-nav .btn-wpp span { display: none; }
+    .header-nav .btn-wpp .ic { width: 24px; height: 24px; }
     .hero-inner { padding: 56px 22px 68px; }
     .hero-search { flex-wrap: wrap; }
     .hero-search .hs-field, .hero-search .btn-accent { flex: 1 1 100%; }

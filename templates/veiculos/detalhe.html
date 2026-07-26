@@ -6,7 +6,7 @@
 {% block og_type %}product{% endblock %}
 {% block og_title %}{{ carro.titulo }} {{ carro.ano_modelo }} — {{ carro.preco|moeda }}{% endblock %}
 {% block og_description %}{{ carro.ano_fabricacao }}/{{ carro.ano_modelo }} · {{ carro.km|numero }} km · {{ carro.get_cambio_display }} · {{ carro.get_combustivel_display }}. {{ site.nome }}.{% endblock %}
-{% block og_image %}{% if carro.foto_capa %}{{ carro.foto_capa.url|cl:'c_fill,g_auto,w_1200,h_630,f_auto,q_auto' }}{% else %}{{ request.scheme }}://{{ request.get_host }}{% static 'img/og-default.png' %}{% endif %}{% endblock %}
+{% block og_image %}{% if carro.foto_capa %}{{ carro.foto_capa.url|cl:'c_fill,g_auto,w_1200,h_630,f_jpg,q_auto' }}{% else %}{{ request.scheme }}://{{ request.get_host }}{% static 'img/og-default.png' %}{% endif %}{% endblock %}
 {% block structured_data %}<script type="application/ld+json">{{ carro_ld|safe }}</script>{% endblock %}
 
 {% block content %}
