@@ -1,0 +1,31 @@
+name: Sincronizar Mercado Livre (diário)
+
+# Roda todo dia e também pode ser disparado manualmente pela aba "Actions".
+on:
+  schedule:
+    # Horário em UTC. 09:00 UTC = 06:00 no horário de Brasília (UTC-3).
+    # Para mudar o horário, ajuste a linha abaixo (ex.: '0 12 * * *' = 09:00 BRT).
+    - cron: '0 9 * * *'
+  workflow_dispatch: {}
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Disparar sincronização no site
+        env:
+          TOKEN: ${{ secrets.ML_SYNC_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "ERRO: o secret ML_SYNC_TOKEN não está configurado no repositório."
+            exit 1
+          fi
+          code=$(curl -sS -m 300 -o resposta.json -w "%{http_code}" \
+            "https://www.nhfautomoveis.com.br/integracoes/ml/sync/?token=${TOKEN}")
+          echo "HTTP ${code}"
+          echo "Resposta:"; cat resposta.json; echo
+          if [ "${code}" != "200" ]; then
+            echo "Falha na sincronização (ver resposta acima)."
+            exit 1
+          fi
+          echo "Sincronização concluída com sucesso."
