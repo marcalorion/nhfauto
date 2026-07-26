@@ -276,6 +276,46 @@ button { font-family: inherit; }
     background: rgba(13,15,19,.6); color: #fff; font-size: .8rem; font-weight: 600;
     padding: 5px 12px; border-radius: 100px; -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
 }
+.galeria-principal img { cursor: zoom-in; }
+
+/* ── Lightbox (visualizador com zoom) ─────────────────── */
+.lightbox {
+    position: fixed; inset: 0; z-index: 1000; background: rgba(8,10,13,.95);
+    display: none; align-items: center; justify-content: center; touch-action: none;
+    -webkit-user-select: none; user-select: none;
+}
+.lightbox.is-open { display: flex; }
+.lb-stage { width: 100%; height: 100%; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.lb-img {
+    max-width: 94vw; max-height: 88vh; transform: translate(0,0) scale(1); transform-origin: center center;
+    transition: transform .12s ease-out; cursor: zoom-in; will-change: transform; -webkit-user-drag: none;
+}
+.lb-img.is-zoomed { cursor: grab; }
+.lb-img.is-panning { cursor: grabbing; transition: none; }
+.lb-btn {
+    position: absolute; z-index: 2; display: inline-flex; align-items: center; justify-content: center;
+    width: 48px; height: 48px; border: none; border-radius: 50%; cursor: pointer;
+    background: rgba(255,255,255,.12); color: #fff; -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+    transition: background .15s ease;
+}
+.lb-btn:hover { background: rgba(255,255,255,.25); }
+.lb-btn svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.lb-close { top: 16px; right: 16px; }
+.lb-nav { top: 50%; transform: translateY(-50%); }
+.lb-prev { left: 16px; }
+.lb-next { right: 16px; }
+.lb-controls {
+    position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 2;
+    display: flex; align-items: center; gap: 10px;
+    background: rgba(0,0,0,.5); padding: 7px 10px; border-radius: 100px; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.lb-controls .lb-btn { position: static; width: 42px; height: 42px; }
+.lb-count { color: #fff; font-size: .85rem; font-weight: 600; min-width: 52px; text-align: center; }
+@media (max-width: 640px) {
+    .lb-btn { width: 44px; height: 44px; }
+    .lb-close { top: 12px; right: 12px; }
+    .lb-prev { left: 8px; } .lb-next { right: 8px; }
+}
 .galeria-thumbs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 12px; }
 .thumb { padding: 0; border: 2px solid transparent; border-radius: 12px; overflow: hidden; cursor: pointer; background: none; aspect-ratio: 4/3; transition: border-color .15s; }
 .thumb img { width: 100%; height: 100%; object-fit: cover; }
