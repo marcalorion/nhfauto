@@ -4,7 +4,7 @@ from django.conf.urls.static import static
 from django.contrib.sitemaps.views import sitemap
 from django.urls import include, path
 
-from core.views import healthz, robots_txt
+from core.views import healthz, ping, robots_txt
 from veiculos.sitemaps import CarroSitemap, PaginasSitemap
 
 admin.site.site_header = 'NHF Automóveis · Painel'
@@ -16,6 +16,7 @@ sitemaps = {'carros': CarroSitemap, 'paginas': PaginasSitemap}
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('healthz/', healthz, name='healthz'),
+    path('up/', ping, name='ping'),
     path('robots.txt', robots_txt),
     path('sitemap.xml', sitemap, {'sitemaps': sitemaps}, name='sitemap'),
     path('integracoes/', include('integracoes.urls')),

@@ -10,9 +10,17 @@ def robots_txt(request):
         'Disallow: /admin/',
         'Disallow: /integracoes/',
         'Disallow: /healthz/',
+        'Disallow: /up/',
         f'Sitemap: {request.scheme}://{request.get_host()}/sitemap.xml',
     ]
     return HttpResponse('\n'.join(linhas) + '\n', content_type='text/plain')
+
+
+def ping(request):
+    """Keep-alive do Render que NÃO toca no banco — assim mantém o serviço
+    web acordado sem gastar as horas de compute do Neon. Use ESTE endpoint
+    no pingador (UptimeRobot/cron-job.org), não o /healthz/."""
+    return HttpResponse('ok', content_type='text/plain')
 
 
 def healthz(request):
