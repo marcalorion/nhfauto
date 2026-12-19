@@ -76,10 +76,10 @@
                     <svg viewBox="0 0 24 24" class="ic"><circle cx="13.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="10.5" r="2.5"/><circle cx="8.5" cy="7.5" r="2.5"/><circle cx="6.5" cy="12.5" r="2.5"/><path d="M12 22a10 10 0 1 1 0-20 8 8 0 0 1 0 16h-1.5a1.5 1.5 0 0 0-1 2.6A1 1 0 0 1 12 22Z"/></svg>
                     <span>Cor</span><strong>{{ carro.cor }}</strong>
                 </div>{% endif %}
-                <div class="spec-box">
+                {% if carro.portas %}<div class="spec-box">
                     <svg viewBox="0 0 24 24" class="ic"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M15 3v18"/><circle cx="12" cy="12" r="1"/></svg>
                     <span>Portas</span><strong>{{ carro.portas }}</strong>
-                </div>
+                </div>{% endif %}
             </div>
 
             <div class="detalhe-acoes">
