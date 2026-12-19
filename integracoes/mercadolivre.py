@@ -274,9 +274,22 @@ def sync(config):
         fotos_total += fotos
         vistos.append(item_id)
 
-    resumo = f'{criados} novos, {atualizados} atualizados, {fotos_total} fotos importadas'
+    # Despublica carros vindos do ML que não apareceram mais nesta sincronização
+    # (anúncio removido/excluído no Mercado Livre). Só executa se o loop terminou
+    # sem erro — assim um erro de API no meio não esconde o estoque por engano.
+    # Não apaga: deixa ativo=False para você revisar/reativar/excluir no admin.
+    despublicados = (
+        Carro.objects
+        .exclude(ml_id='')
+        .exclude(ml_id__in=vistos)
+        .filter(ativo=True)
+        .update(ativo=False)
+    )
+
+    resumo = (f'{criados} novos, {atualizados} atualizados, '
+              f'{fotos_total} fotos importadas, {despublicados} despublicados')
     config.ultima_sincronizacao = timezone.now()
     config.ultimo_resultado = resumo
     config.save()
-    return {'criados': criados, 'atualizados': atualizados,
-            'fotos': fotos_total, 'total_anuncios': len(vistos), 'resumo': resumo}
+    return {'criados': criados, 'atualizados': atualizados, 'fotos': fotos_total,
+            'despublicados': despublicados, 'total_anuncios': len(vistos), 'resumo': resumo}
