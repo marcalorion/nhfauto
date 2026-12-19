@@ -187,7 +187,7 @@ button { font-family: inherit; }
 .limpar-filtros { color: var(--accent); font-weight: 600; }
 .limpar-filtros:hover { text-decoration: underline; }
 
-.grid-carros { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 24px; }
+.grid-carros { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 360px)); gap: 24px; justify-content: center; }
 
 .card-carro {
     background: var(--surface); border: 1px solid var(--line); border-radius: var(--r);
@@ -371,11 +371,11 @@ button { font-family: inherit; }
 .footer-col a, .footer-col p { display: block; font-size: .92rem; margin: 8px 0; color: #9aa3b1; }
 .footer-col a:hover { color: #fff; }
 .footer-bottom { border-top: 1px solid rgba(255,255,255,.1); }
-.footer-bottom-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 22px; font-size: .82rem; flex-wrap: wrap; }
+.footer-bottom-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 96px 20px 22px; font-size: .82rem; flex-wrap: wrap; }
 
 /* ── WhatsApp flutuante ────────────────────────────────── */
 .wpp-float {
-    position: fixed; bottom: 24px; right: 24px; width: 58px; height: 58px; border-radius: 50%;
+    position: fixed; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); right: 24px; width: 58px; height: 58px; border-radius: 50%;
     background: var(--wpp); color: #fff; display: flex; align-items: center; justify-content: center;
     box-shadow: 0 8px 24px rgba(37,211,102,.45); z-index: 90; transition: transform .18s ease;
 }
@@ -412,7 +412,7 @@ button { font-family: inherit; }
     .catalogo-head { align-items: stretch; }
     .toolbar { width: 100%; }
     .toolbar select { flex: 1; }
-    .grid-carros { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px; }
+    .grid-carros { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; }
     .card-info { padding: 13px 14px 15px; gap: 9px; }
     .card-preco { font-size: 1.15rem; }
     .card-cta { display: none; }
@@ -421,6 +421,7 @@ button { font-family: inherit; }
     .galeria-thumbs { grid-template-columns: repeat(4, 1fr); }
     .specs-grid { grid-template-columns: 1fr; }
     .cta-inner { flex-direction: column; align-items: flex-start; }
+    .footer-bottom-inner { justify-content: center; text-align: center; padding: 20px 22px 92px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
