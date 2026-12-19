@@ -4,6 +4,7 @@ from django.http import JsonResponse
 from django.shortcuts import redirect
 from django.urls import reverse
 from django.views.decorators.csrf import csrf_exempt
+from django.views.decorators.http import require_POST
 
 from .models import MercadoLivreConfig
 from . import mercadolivre as ml
@@ -53,6 +54,16 @@ def ml_sync_now(request):
     except ml.MLError as e:
         messages.error(request, f'Erro na sincronização: {e}')
     return redirect('admin:integracoes_mercadolivreconfig_change', 1)
+
+
+@staff_member_required
+@require_POST
+def ml_limpar(request):
+    """Remove permanentemente os carros despublicados vindos do ML (limpeza
+    de duplicados). POST + CSRF do admin — não é acionável por link/GET."""
+    removidos = ml.limpar_despublicados()
+    return JsonResponse({'ok': True, 'removidos': removidos,
+                         'msg': f'{removidos} carro(s) despublicado(s) do Mercado Livre removido(s).'})
 
 
 @csrf_exempt

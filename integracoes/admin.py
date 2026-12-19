@@ -9,7 +9,7 @@ from .models import MercadoLivreConfig
 @admin.register(MercadoLivreConfig)
 class MercadoLivreConfigAdmin(admin.ModelAdmin):
     readonly_fields = ('status', 'acoes', 'redirect_uri_info', 'cron_info',
-                       'ultima_sincronizacao', 'ultimo_resultado')
+                       'ultima_sincronizacao', 'ultimo_resultado', 'limpeza')
     fieldsets = (
         ('1. Credenciais do app (developers.mercadolivre.com.br)', {
             'fields': ('client_id', 'client_secret', 'redirect_uri_info'),
@@ -18,6 +18,12 @@ class MercadoLivreConfigAdmin(admin.ModelAdmin):
         ('2. Conexão', {'fields': ('status', 'acoes', 'seller_id')}),
         ('3. Sincronização', {
             'fields': ('importar_como_ativo', 'ultima_sincronizacao', 'ultimo_resultado', 'cron_info'),
+        }),
+        ('4. Limpeza', {
+            'fields': ('limpeza',),
+            'description': 'Remove do banco os carros que vieram do Mercado Livre e já '
+                           'foram despublicados (anúncios removidos ou relistados). '
+                           'Não afeta carros publicados nem cadastros manuais.',
         }),
     )
 
@@ -73,3 +79,26 @@ class MercadoLivreConfigAdmin(admin.ModelAdmin):
             '<code>https://nhfauto.onrender.com{}?token={}</code><br>'
             '<small>Mantenha esse endereço em segredo.</small>',
             path, obj.cron_secret)
+
+    @admin.display(description='Carros despublicados do ML')
+    def limpeza(self, obj):
+        from integracoes import mercadolivre as ml
+        n = ml.contar_despublicados()
+        if not n:
+            return 'Nenhum carro despublicado do Mercado Livre no banco.'
+        url = reverse('integracoes:ml_limpar')
+        js = (
+            "if(confirm('Remover permanentemente %d carro(s) despublicado(s) do "
+            "Mercado Livre? Isso tambem apaga as fotos e nao pode ser desfeito.')){"
+            "var m=document.cookie.match(/csrftoken=([^;]+)/);"
+            "fetch('%s',{method:'POST',headers:{'X-CSRFToken':m?m[1]:''}})"
+            ".then(function(r){return r.json();})"
+            ".then(function(d){alert(d.msg||'Concluido');location.reload();})"
+            ".catch(function(){alert('Falha ao remover.');});}"
+        ) % (n, url)
+        return format_html(
+            '<b>{}</b> carro(s) despublicado(s) guardado(s) no banco.<br>'
+            '<button type="button" class="button" '
+            'style="background:#c0392b;color:#fff;margin-top:8px" '
+            'onclick="{}">Remover despublicados</button>',
+            n, mark_safe(js))

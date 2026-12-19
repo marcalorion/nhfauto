@@ -101,11 +101,13 @@ def _api_get(config, path, params=None):
 
 
 def iter_item_ids(config):
-    """Todos os IDs de anúncio do vendedor (paginado)."""
+    """IDs dos anúncios ATIVOS do vendedor (paginado). O filtro status=active
+    garante que pausados/finalizados/removidos não sejam capturados — eles são
+    despublicados pela lógica de sincronização."""
     offset, limit = 0, 50
     while True:
         data = _api_get(config, f'/users/{config.seller_id}/items/search',
-                        {'limit': limit, 'offset': offset})
+                        {'limit': limit, 'offset': offset, 'status': 'active'})
         results = data.get('results', [])
         for item_id in results:
             yield item_id
@@ -286,10 +288,28 @@ def sync(config):
         .update(ativo=False)
     )
 
-    resumo = (f'{criados} novos, {atualizados} atualizados, '
-              f'{fotos_total} fotos importadas, {despublicados} despublicados')
+    resumo = (f'{len(vistos)} anúncios ativos capturados '
+              f'({criados} novos, {atualizados} atualizados) · '
+              f'{despublicados} despublicados · {fotos_total} fotos')
     config.ultima_sincronizacao = timezone.now()
     config.ultimo_resultado = resumo
     config.save()
-    return {'criados': criados, 'atualizados': atualizados, 'fotos': fotos_total,
-            'despublicados': despublicados, 'total_anuncios': len(vistos), 'resumo': resumo}
+    return {'ativos': len(vistos), 'criados': criados, 'atualizados': atualizados,
+            'fotos': fotos_total, 'despublicados': despublicados,
+            'total_anuncios': len(vistos), 'resumo': resumo}
+
+
+def contar_despublicados():
+    """Quantos carros vindos do ML estão despublicados (candidatos à limpeza)."""
+    return Carro.objects.exclude(ml_id='').filter(ativo=False).count()
+
+
+def limpar_despublicados():
+    """Remove permanentemente os carros vindos do ML que estão despublicados
+    (ml_id preenchido e ativo=False) — limpa duplicados de anúncios relistados
+    e anúncios já removidos. Apaga também as fotos (cascata). Nunca toca em
+    carros manuais (ml_id vazio) nem nos publicados. Retorna a quantidade."""
+    qs = Carro.objects.exclude(ml_id='').filter(ativo=False)
+    n = qs.count()
+    qs.delete()
+    return n
